@@ -85,7 +85,7 @@ export async function createDemoFamily(db: Prisma.TransactionClient, userIds: Re
       chronicConditions: '高血壓、高血脂、糖尿病、輕度失智',
       allergies: '盤尼西林',
       emergencyContactName: '王淑芬',
-      emergencyContactPhone: '0900-000-001',
+      emergencyContactPhone: '0944-618-273',
       notes: '右耳聽力較差，說話請靠左側。',
     },
   });
@@ -97,7 +97,7 @@ export async function createDemoFamily(db: Prisma.TransactionClient, userIds: Re
       city: '新北市',
       chronicConditions: '糖尿病、行動不便',
       emergencyContactName: '王淑芬',
-      emergencyContactPhone: '0900-000-001',
+      emergencyContactPhone: '0944-618-273',
       notes: '使用助行器，起身時需有人在旁。',
     },
   });
@@ -292,7 +292,7 @@ export async function createDemoFamily(db: Prisma.TransactionClient, userIds: Re
   });
   const respite = { from: 5, to: 7 };
 
-  // 用真實的機構當例子，地點會註明是示範
+  // 用真實的機構當例子，地點會註明未實際預約
   const place = await db.careResource.findFirst({
     where: { isActive: true, category: 'RESPITE', city: '新北市', serviceItem: { startsWith: '住宿：護理之家' } },
     orderBy: [{ district: 'asc' }, { name: 'asc' }],
@@ -323,7 +323,7 @@ export async function createDemoFamily(db: Prisma.TransactionClient, userIds: Re
         createdById: primary.id,
         type: 'CLINIC_VISIT',
         title: '家庭醫師回診',
-        location: '示範診所',
+        location: '沐禾診所',
         startsAt: at(1, '09:30'),
         questionsToAsk: '最近夜裡常醒來，需要調整作息嗎？',
       },
@@ -333,7 +333,7 @@ export async function createDemoFamily(db: Prisma.TransactionClient, userIds: Re
         createdById: primary.id,
         type: 'TRANSPORT',
         title: '日照中心接送',
-        location: '示範日照中心',
+        location: '晴禾日照中心',
         startsAt: at(2, '08:30'),
       },
       {
@@ -342,7 +342,7 @@ export async function createDemoFamily(db: Prisma.TransactionClient, userIds: Re
         createdById: primary.id,
         type: 'RESPITE',
         title: '住宿式喘息',
-        location: place ? `${place.name.slice(0, 80)}（示範，未實際預約）` : '示範喘息機構',
+        location: place ? `${place.name.slice(0, 80)}（未實際預約）` : '晴禾護理之家',
         resourceId: place?.id,
         startsAt: at(respite.from, '10:00'),
         endsAt: at(respite.to, '16:00'),

@@ -43,11 +43,11 @@ const WEEKLY: Plan[][][] = [
   ],
   [
     visit('grandma', 'OTHER', '09:00', '家中，蘇美玲', '居服員到班'),
-    visit('grandpa', 'OTHER', '14:30', '示範復健診所', '復健治療'),
+    visit('grandpa', 'OTHER', '14:30', '沐安復健診所', '復健治療'),
     task('grandma', 'primary', '19:00', '領慢性處方箋的藥', '預約下次回診', '確認日照中心出席日', '整理就醫收據'),
   ],
   [
-    visit('grandma', 'TRANSPORT', '08:30', '示範日照中心', '日照中心接送'),
+    visit('grandma', 'TRANSPORT', '08:30', '晴禾日照中心', '日照中心接送'),
     task('grandpa', 'member', '18:30', '採買水果和牛奶', '清洗助行器腳墊', '補充血糖試紙', '檢查浴室止滑墊'),
   ],
   [
@@ -55,12 +55,12 @@ const WEEKLY: Plan[][][] = [
     task('grandma', 'primary', '19:30', '陪媽媽看老照片', '更換床單', '修剪指甲', '整理換季衣物'),
   ],
   [
-    visit('grandma', 'TRANSPORT', '08:30', '示範日照中心', '日照中心接送'),
+    visit('grandma', 'TRANSPORT', '08:30', '晴禾日照中心', '日照中心接送'),
     visit('grandpa', 'HOME_VISIT', '14:00', '家中', '居家護理師到府', '營養師到府', '居家護理師到府', '物理治療師到府'),
   ],
   [
     visit('grandma', 'OTHER', '09:00', '家中，蘇美玲', '居服員到班'),
-    visit('grandpa', 'OTHER', '14:30', '示範復健診所', '復健治療'),
+    visit('grandpa', 'OTHER', '14:30', '沐安復健診所', '復健治療'),
     task('grandpa', 'member', '19:00', '採買週末食材', '量體重並登記', '採買營養品', '幫輪椅打氣'),
   ],
   [
@@ -76,7 +76,7 @@ const MONTHLY: Record<number, Plan> = {
     type: 'CLINIC_VISIT',
     time: '11:00',
     title: '新陳代謝科回診',
-    location: '示範醫院',
+    location: '禾青醫院',
     visitSummary: '帶血糖紀錄給醫師看過，下個月再回診。',
   },
   13: {
@@ -84,11 +84,11 @@ const MONTHLY: Record<number, Plan> = {
     type: 'CLINIC_VISIT',
     time: '15:00',
     title: '神經內科回診',
-    location: '示範醫院',
+    location: '禾青醫院',
     visitSummary: '家屬說明最近的睡眠情形，三個月後再回診。',
   },
-  19: { elder: 'grandpa', type: 'CLINIC_VISIT', time: '11:00', title: '眼科檢查', location: '示範眼科診所' },
-  24: { elder: 'grandma', type: 'CLINIC_VISIT', time: '17:00', title: '牙科洗牙', location: '示範牙醫診所' },
+  19: { elder: 'grandpa', type: 'CLINIC_VISIT', time: '11:00', title: '眼科檢查', location: '澄禾眼科診所' },
+  24: { elder: 'grandma', type: 'CLINIC_VISIT', time: '17:00', title: '牙科洗牙', location: '禾悅牙醫診所' },
 };
 
 /**

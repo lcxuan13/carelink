@@ -77,16 +77,16 @@ const TYPES=['飲食','用藥','活動','清潔','身體狀況','交接','其他
 const ROLES={PRIMARY:'主要照顧者',MEMBER:'協助照顧的家人',CAREGIVER:'照服員'};
 const seed=()=>({me:'m1',seq:100,
  members:[{id:'m1',name:'王淑芬',role:'PRIMARY',rel:'女兒'},{id:'m2',name:'王柏宇',role:'MEMBER',rel:'孫子'},{id:'m3',name:'蘇美玲',role:'CAREGIVER',rel:'居家照服員',access:['e1']}],
- elders:[{id:'e1',name:'陳秀月',birth:'1941-03-12',cond:'高血壓、輕度失智',allergy:'盤尼西林',contact:'王淑芬 0900-000-001',notes:'右耳聽力較差，說話請靠左側。'},
-  {id:'e2',name:'王金水',birth:'1938-09-02',cond:'糖尿病、行動不便',allergy:'無已知過敏',contact:'王淑芬 0900-000-001',notes:'使用助行器，起身時需有人在旁。'}],
+ elders:[{id:'e1',name:'陳秀月',birth:'1941-03-12',cond:'高血壓、輕度失智',allergy:'盤尼西林',contact:'王淑芬 0944-618-273',notes:'右耳聽力較差，說話請靠左側。'},
+  {id:'e2',name:'王金水',birth:'1938-09-02',cond:'糖尿病、行動不便',allergy:'無已知過敏',contact:'王淑芬 0944-618-273',notes:'使用助行器，起身時需有人在旁。'}],
  meds:[{id:'d1',elder:'e1',name:'示範藥品 A',dose:'1 顆',how:'早餐後',times:['08:00']},{id:'d2',elder:'e1',name:'示範藥品 B',dose:'1 顆',how:'睡前',times:['21:00']},{id:'d3',elder:'e2',name:'示範藥品 C',dose:'1 顆',how:'隨餐',times:['08:00','18:00']}],
  taken:{[`${day(0)}|d1|08:00`]:'m1'},
  health:[{elder:'e1',date:day(0),type:'血壓',val:'128/76 mmHg',by:'m1'},{elder:'e1',date:day(-2),type:'血壓',val:'134/80 mmHg',by:'m3'},{elder:'e2',date:day(-1),type:'血糖',val:'126 mg/dL',by:'m2'}],
  logs:[{id:'l1',elder:'e1',type:'飲食',date:day(0),time:'08:20',text:'早餐吃了一碗粥和半顆蛋，胃口正常。',by:'m1'},{id:'l2',elder:'e1',type:'交接',date:day(-1),time:'16:40',text:'日照中心說下午有參加唱歌活動，午睡約 40 分鐘。',by:'m3'},{id:'l3',elder:'e2',type:'身體狀況',date:day(-1),time:'19:10',text:'走路時說左膝不太舒服，已提醒回診時詢問。',by:'m2'},{id:'l4',elder:'e1',type:'活動',date:day(-3),time:'10:00',text:'在公園散步 20 分鐘。',by:'m3'}],
  tasks:[{id:'t1',elder:'e1',title:'確認回診要帶的健保卡和藥單',date:day(0),time:'10:00',who:'m1',done:false},{id:'t2',elder:'e2',title:'採買看護墊',date:day(0),time:'17:00',who:'m2',done:false},{id:'t3',elder:'e1',title:'陪同散步',date:day(0),time:'15:30',who:'m3',done:false},{id:'t4',elder:'e2',title:'預約輔具檢查',date:day(3),time:'10:00',who:'m2',done:false}],
- appts:[{id:'a1',elder:'e1',title:'家庭醫師回診',kind:'回診',date:day(1),time:'09:30',place:'示範診所',ask:'最近夜裡常醒來，需要調整作息嗎？',sum:''},{id:'a2',elder:'e2',title:'居家護理師到府',kind:'醫護到府',date:day(0),time:'14:00',place:'家中',ask:'',sum:''},{id:'a3',elder:'e1',title:'日照中心接送',kind:'接送',date:day(2),time:'08:30',place:'示範日照中心',ask:'',sum:''}],
+ appts:[{id:'a1',elder:'e1',title:'家庭醫師回診',kind:'回診',date:day(1),time:'09:30',place:'沐禾診所',ask:'最近夜裡常醒來，需要調整作息嗎？',sum:''},{id:'a2',elder:'e2',title:'居家護理師到府',kind:'醫護到府',date:day(0),time:'14:00',place:'家中',ask:'',sum:''},{id:'a3',elder:'e1',title:'日照中心接送',kind:'接送',date:day(2),time:'08:30',place:'晴禾日照中心',ask:'',sum:''}],
  supplies:[{id:'s1',elder:'e2',name:'看護墊',spec:'60×90 cm',unit:'片',qty:6,min:10},{id:'s2',elder:'e2',name:'血糖試紙',spec:'50 片裝',unit:'片',qty:32,min:15},{id:'s3',elder:'e1',name:'營養品',spec:'237 ml',unit:'罐',qty:14,min:8}],
- resources:[['r1','示範居家服務中心','居家服務','臺北市','中正區','協助沐浴、備餐與陪同外出。'],['r2','示範日照中心','日間照顧','臺北市','士林區','白天照顧、團體活動與午餐。'],['r3','示範居家護理所','居家護理','新北市','淡水區','護理師到府評估與管路照護。'],['r4','示範喘息服務站','喘息服務','新北市','板橋區','主要照顧者需要休息時的短期照顧。'],['r5','示範交通接送隊','交通接送','宜蘭縣','宜蘭市','往返醫療院所的接送。'],['r6','示範輔具中心','輔具及無障礙','臺中市','西屯區','輔具諮詢、評估與借用。']].map(a=>({id:a[0],name:a[1],cat:a[2],city:a[3],area:a[4],text:a[5]})),
+ resources:[['r1','暖禾居家服務中心','居家服務','臺北市','中正區','協助沐浴、備餐與陪同外出。'],['r2','晴禾日照中心','日間照顧','臺北市','士林區','白天照顧、團體活動與午餐。'],['r3','沐安居家護理所','居家護理','新北市','淡水區','護理師到府評估與管路照護。'],['r4','晴禾喘息服務站','喘息服務','新北市','板橋區','主要照顧者需要休息時的短期照顧。'],['r5','禾悅交通接送隊','交通接送','宜蘭縣','宜蘭市','往返醫療院所的接送。'],['r6','澄禾輔具中心','輔具及無障礙','臺中市','西屯區','輔具諮詢、評估與借用。']].map(a=>({id:a[0],name:a[1],cat:a[2],city:a[3],area:a[4],text:a[5]})),
  fav:{m1:['r4']},chat:[]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}S=S||seed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};

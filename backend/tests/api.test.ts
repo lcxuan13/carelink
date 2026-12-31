@@ -623,7 +623,7 @@ describe('用藥', () => {
 });
 
 describe('需立即處理的數值', () => {
-  const rule = (body: object) => ({ orderedBy: '示範診所', ...body });
+  const rule = (body: object) => ({ orderedBy: '沐禾診所', ...body });
   const measure = async (value: number, secondaryValue: number) =>
     (
       await caregiver
@@ -1052,7 +1052,7 @@ describe('更正', () => {
 
   it('更正健康數值會重新判斷分級，並保留原內容', async () => {
     const rule = `${base}/elders/${elderA}/alert-rules/HEART_RATE`;
-    await primary.put(rule).send({ high: 150, orderedBy: '示範診所' }).expect(204);
+    await primary.put(rule).send({ high: 150, orderedBy: '沐禾診所' }).expect(204);
     const reading = { value: 170, measuredAt: now() };
     const { id } = (
       await member

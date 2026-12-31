@@ -70,7 +70,7 @@ test('達到「需立即處理」的數值會出現在「今天」最上方', as
   await dialog(page).getByLabel('收縮壓多少以上').fill('200');
   await dialog(page)
     .getByLabel(/由哪位醫師/)
-    .fill('示範診所 林醫師');
+    .fill('沐禾診所 林醫師');
   await submit(page);
   await saved(page);
   await page.getByRole('button', { name: '新增數值' }).click();
