@@ -1,0 +1,8 @@
+# Render 免費方案。連接這個儲存庫後，Render 會依 Dockerfile 建置，不需要另外設定資料庫
+services:
+  - type: web
+    name: carelink-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health

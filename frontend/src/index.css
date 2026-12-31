@@ -1,0 +1,383 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/noto-sans-tc';
+@import '@fontsource-variable/noto-serif-tc';
+
+/* 視覺取自三聯單與照護紀錄表：墨色文字、細線、明體標題，重點用螢光筆標記。黃色只代表「先看這裡」，紅色只代表異常。
+   資料一律畫成有格線的表格，不用圓角、陰影與卡片外框 */
+@theme {
+  /* 標題用明體，內文與按鈕用黑體 */
+  --font-serif: 'Noto Serif TC Variable', 'Noto Serif TC', 'PMingLiU', serif;
+  --font-sans: 'Noto Sans TC Variable', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --color-ink: #23262d;
+  --color-soft: #5f6068;
+  --color-rule: #8b8a82;
+  --color-line: #dcdbd4;
+  --color-grid: #bdbcb4;
+  --color-page: #f5f4ef;
+  --color-brand: #23262d;
+  --color-brand-deep: #454955;
+  --color-brand-tint: #f1f0ea;
+  --color-accent: #f4d463;
+  --color-chart: #23262d;
+  --color-notice: #fbf0bf;
+  --color-notice-ink: #4b3e0d;
+  --color-danger: #a8281f;
+  --color-danger-tint: #fbecea;
+  --color-done: #23262d;
+}
+
+@layer base {
+  /* 主要使用者為 50～70 歲，全站基準字級調大到 18px，次要文字 text-sm 約 16px */
+  html {
+    font-size: 18px;
+    --text-sm: 0.9rem;
+  }
+  body {
+    @apply bg-[#fdfdfb] font-sans leading-relaxed text-ink;
+  }
+  h1 {
+    @apply font-serif text-[2.1rem] leading-tight font-semibold tracking-wide;
+  }
+  h2 {
+    @apply font-serif text-[1.4rem] leading-snug font-semibold tracking-wide;
+  }
+  button,
+  summary {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #23262d;
+    outline-offset: 2px;
+  }
+  .on-deep :focus-visible {
+    outline-color: var(--color-accent);
+  }
+  dialog::backdrop {
+    background: rgb(35 38 45 / 0.45);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      animation: rise 0.18s ease-out;
+    }
+    .blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 4.6s infinite;
+    }
+  }
+}
+
+/* 螢光筆畫過的字，表示目前所在位置 */
+.marked,
+.nav-here > span {
+  font-weight: 700;
+  background: linear-gradient(transparent 58%, var(--color-accent) 58%);
+}
+
+/* 資料表：每一格都有框線，和紙本紀錄表一樣 */
+.sheet-box {
+  container-type: inline-size;
+}
+.sheet {
+  width: 100%;
+  border: 1px solid var(--color-rule);
+  border-collapse: collapse;
+  background: white;
+  text-align: left;
+}
+.sheet th,
+.sheet td {
+  border: 1px solid var(--color-grid);
+  padding: 0.45rem 0.55rem;
+}
+.sheet thead th {
+  border-bottom-color: var(--color-rule);
+  background: var(--color-brand-tint);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* 藥名等英文字整個換行，不從中間切開 */
+.sheet td > div {
+  overflow-wrap: break-word;
+}
+.sheet button,
+.sheet a[class*='min-h'] {
+  min-height: 2.5rem;
+  padding-block: 0.25rem;
+}
+/* 窄的時候長按鈕可以換行，寬度夠就維持一行（見下方 50rem） */
+.sheet td button {
+  white-space: normal;
+  text-align: left;
+}
+/* 只有底線的按鈕左邊有留白，放在第一個時往左移，和其他文字對齊 */
+.sheet td > div > button.underline:first-child,
+.sheet td > div > span > button.underline:first-child {
+  margin-left: -0.75rem;
+}
+.sheet-band th {
+  background: #faf9f5;
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+.sheet-now th {
+  /* 寫 2.6px：瀏覽器縮小顯示時仍比一般格線粗，上下兩條才會一樣 */
+  border-block: 2.6px solid var(--color-ink);
+  font-size: var(--text-sm);
+}
+
+.facts {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-grid);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  background: white;
+}
+.facts dt {
+  border-right: 1px solid var(--color-grid);
+  background: var(--color-brand-tint);
+  padding: 0.6rem 0.7rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.facts dd {
+  padding: 0.5rem 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@container (width >= 36rem) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facts > [data-wide] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 交接單與回診摘要：整張框起來，裡面的表格直接貼齊框線 */
+.paper {
+  border: 1px solid var(--color-ink);
+  background: white;
+}
+.paper > section {
+  display: grid;
+  border-top: 1px solid var(--color-rule);
+}
+.paper > section:first-child {
+  border-top: 0;
+}
+.paper > section > header {
+  background: var(--color-brand-tint);
+  padding: 0.7rem 0.8rem;
+}
+.paper > section > header > h2 {
+  font-size: 1.1rem;
+}
+.paper > section > header > p {
+  margin-top: 0.15rem;
+  color: var(--color-soft);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.paper > section > div {
+  min-width: 0;
+}
+.paper > section > div > p,
+.paper > section > div > label {
+  padding: 0.6rem 0.8rem;
+}
+.paper .sheet {
+  border: 0;
+}
+.paper .sheet tr > :first-child {
+  border-left: 0;
+}
+.paper .sheet tr > :last-child {
+  border-right: 0;
+}
+.paper .sheet thead th {
+  border-top: 0;
+  background: #faf9f5;
+}
+/* 底線和下一段的框線疊在一起，左邊標題比較高時表格也不會缺一條線 */
+.paper .sheet {
+  margin-bottom: -1px;
+}
+@media print, (width >= 64rem) {
+  .paper > section {
+    grid-template-columns: 10.8rem minmax(0, 1fr);
+  }
+  .paper > section > header {
+    border-right: 1px solid var(--color-rule);
+  }
+}
+
+/* 寬度夠的時候，同一格的按鈕排在同一行 */
+@container (width >= 50rem) {
+  .sheet td[data-phone='full'] > div > .flex {
+    flex-wrap: nowrap;
+  }
+  .sheet td button {
+    white-space: nowrap;
+  }
+}
+@container (width >= 55rem) {
+  /* 藥名、事項至少留這麼寬，常見的藥名才放得進一行 */
+  .sheet .sheet-name {
+    min-width: 13rem;
+  }
+}
+
+/* 放不下時，一列變成一張直的小表 */
+@media screen {
+  @container (width < 36rem) {
+    .paper .sheet {
+      margin-bottom: 0;
+    }
+    .sheet,
+    .sheet tbody,
+    .sheet-band th,
+    .sheet-now th {
+      display: block;
+    }
+    .sheet thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .sheet tr {
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+      border-top: 1px solid var(--color-rule);
+    }
+    .sheet tbody > tr:first-child {
+      border-top: 0;
+    }
+    .sheet tr > th {
+      flex: 1;
+      border: 0;
+    }
+    .sheet td {
+      display: grid;
+      flex: 0 0 100%;
+      grid-template-columns: 5.6rem minmax(0, 1fr);
+      width: auto;
+      border: 0;
+      border-top: 1px solid var(--color-grid);
+      padding: 0;
+      white-space: normal;
+      text-align: left;
+    }
+    .sheet td::before {
+      content: attr(data-label);
+      border-right: 1px solid var(--color-grid);
+      background: var(--color-brand-tint);
+      padding: 0.45rem 0.6rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .sheet td > div {
+      padding: 0.4rem 0.7rem;
+    }
+    .sheet td[data-phone='title'],
+    .sheet td[data-phone='inline'],
+    .sheet td[data-phone='full'] {
+      display: block;
+    }
+    .sheet td[data-phone='title'] {
+      order: -1;
+      flex: 0 0 auto;
+      border-top: 0;
+      background: #faf9f5;
+      font-weight: 700;
+    }
+    .sheet td[data-phone='title']:not(:has(~ td[data-phone='title'])) {
+      flex: 1 0 100%;
+    }
+    /* 時間和名稱排同一行，其餘欄位從下一行開始 */
+    .sheet td[data-phone='title'] ~ td[data-phone='title'] {
+      flex: 1 1 calc(100% - 6rem);
+    }
+    /* 左框線往外移一格，讓最左邊那條被裁掉，不會和外框疊成兩條 */
+    .sheet td[data-phone='inline'] {
+      flex: 1 1 auto;
+      margin-left: -1px;
+      border-left: 1px solid var(--color-grid);
+    }
+    .sheet td[data-phone]::before,
+    .sheet td[data-phone='hide'],
+    .sheet td[data-blank] {
+      display: none;
+    }
+  }
+}
+
+/* 不放在 layer 內，才能蓋過輸入框共用的左右留白 */
+select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2323262d' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media print {
+  html {
+    font-size: 13px;
+  }
+  .paper {
+    margin-right: 1px;
+  }
+  .paper > section {
+    grid-template-columns: 8.6rem minmax(0, 1fr);
+  }
+  /* 瀏覽器預設不印底色，過敏的螢光筆和欄名要印出來 */
+  .marked,
+  .sheet th,
+  .facts dt,
+  .paper > section > header {
+    print-color-adjust: exact;
+  }
+  .sheet th,
+  .sheet td {
+    padding-block: 0.3rem;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
