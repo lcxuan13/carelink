@@ -16,6 +16,16 @@ export function decodeCsv(bytes: Uint8Array): string {
   }
 }
 
+// NFKC 不會轉換這幾個部首字
+const RADICALS: Record<string, string> = { '\u2ea0': '民', '\u2ec4': '西', '\u2ed1': '長' };
+
+/**
+ * 有些名冊混用看起來一樣、編碼不同的字（例如「⼤同區」的第一個字是部首 U+2F24），
+ * 不轉成一般漢字的話，同一區會分成兩個選項，搜尋也找不到。只轉這類字，不動全形標點。
+ */
+export const unifyHan = (s: string) =>
+  s.replace(/[\u2e80-\u2fdf\uf900-\ufaff]/g, (c) => RADICALS[c] ?? c.normalize('NFKC'));
+
 const clean = (s: string | undefined) => (s ?? '').replace(/\s+/g, ' ').trim();
 const pick = (row: Row, ...columns: string[]) => clean(columns.map((c) => row[c]).find((v) => clean(v)));
 
@@ -52,7 +62,7 @@ const ADDRESS_COLUMNS = ['機構（服務）地址', '地址', 'hosp_addr', '單
 /** 轉成統一格式。聯絡人姓名、負責人與 Email 屬於個人資料，刻意不匯入。 */
 export function parseDataset(dataset: OpenDataset, csv: string) {
   // 臺中市的檔案有多個 BOM、混用換行，且結尾少一個引號
-  let text = csv.replace(/^\uFEFF+/, '').replace(/\r\n?/g, '\n');
+  let text = unifyHan(csv).replace(/^\uFEFF+/, '').replace(/\r\n?/g, '\n');
   if ((text.split('"').length - 1) % 2) text += '"';
   const rows: Row[] = parse(text, {
     columns: (header: string[]) => header.map(clean),

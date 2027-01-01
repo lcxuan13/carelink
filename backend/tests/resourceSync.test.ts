@@ -80,6 +80,15 @@ describe('資料轉換', () => {
     const result = parseDataset(dataset, csv);
     expect(result.map((r) => [r.name, r.phone])).toEqual([['甲', '03-1 03-2']]);
   });
+
+  it('把編碼不同的異體字轉成一般漢字，同一區不會變成兩個選項', () => {
+    const csv =
+      '機構名稱,地址\n' +
+      '甲⻑照機構（⼤同）,臺北市\u2f24同區承德路1號\n乙長照機構,臺北市大同區承德路2號\n丙機構,新北市汐\u2f4c區1號\n';
+    const list = parseDataset(dataset, csv);
+    expect(list.map((r) => r.district)).toEqual(['大同區', '大同區', '汐止區']);
+    expect(list[0]).toMatchObject({ name: '甲長照機構（大同）', address: '臺北市大同區承德路1號' });
+  });
 });
 
 describe('內附的喘息名單', () => {
